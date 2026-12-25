@@ -39,7 +39,7 @@ function normalizeBasePath(raw?: string): string {
 }
 
 export default defineConfig(() => {
-  const rootDir = __dirname;
+  const rootDir = import.meta.dirname;
   const contentDir = path.resolve(rootDir, 'src/conteudo');
 
   return {
@@ -119,7 +119,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(rootDir, '.'),
       },
     },
     server: {
