@@ -73,18 +73,18 @@ function withBase(assetPath: string): string {
 }
 
 export const CHRISTMAS_ASSETS = {
-  tree: withBase('/assets/aistudio/tree_opt.webp'),
-  sealHolder: withBase('/assets/aistudio/seal_opt.webp'),
-  paperScan: withBase('/assets/aistudio/paper_grain.webp'),
+  tree: withBase('/assets/midia/tree_opt.webp'),
+  sealHolder: withBase('/assets/midia/seal_opt.webp'),
+  paperScan: withBase('/assets/midia/paper_grain.webp'),
 };
 
 // 5 vintage seal postage stamps attached by the user for the letters
 export const LETTER_STAMPS: string[] = [
-  withBase('/assets/aistudio/stamp_1_russia.png'),
-  withBase('/assets/aistudio/stamp_2_danmark.png'),
-  withBase('/assets/aistudio/stamp_3_foroyar.png'),
-  withBase('/assets/aistudio/stamp_4_otarie_portrait.png'),
-  withBase('/assets/aistudio/stamp_5_otarie_pair.png'),
+  withBase('/assets/midia/stamp_1_russia.webp'),
+  withBase('/assets/midia/stamp_2_danmark.webp'),
+  withBase('/assets/midia/stamp_3_foroyar.webp'),
+  withBase('/assets/midia/stamp_4_otarie_portrait.webp'),
+  withBase('/assets/midia/stamp_5_otarie_pair.webp'),
 ];
 
 // All 6 wrapping paper images provided by the user
@@ -92,7 +92,7 @@ export const WRAPPING_PAPERS: WrappingPaper[] = [
   {
     id: 'wrap-plaid-green-red',
     name: 'Xadrez aquarela verde e vermelho',
-    image: withBase('/assets/aistudio/wrap_plaid_green_red.png'),
+    image: withBase('/assets/midia/wrap_plaid_green_red.webp'),
     ribbon: '#8B232D',
     ribbonLight: '#B64953',
     ribbonDark: '#5E141B',
@@ -102,7 +102,7 @@ export const WRAPPING_PAPERS: WrappingPaper[] = [
   {
     id: 'wrap-emerald-stars',
     name: 'Losangos verde-esmeralda e estrelas douradas',
-    image: withBase('/assets/aistudio/image_29195803.png'),
+    image: withBase('/assets/midia/wrap_emerald_stars.webp'),
     ribbon: '#D9AE5B',
     ribbonLight: '#F3D89A',
     ribbonDark: '#A87F32',
@@ -112,7 +112,7 @@ export const WRAPPING_PAPERS: WrappingPaper[] = [
   {
     id: 'wrap-harlequin-crimson',
     name: 'Losangos creme e azul com estrelas carmesim',
-    image: withBase('/assets/aistudio/image_c7d9cf70.png'),
+    image: withBase('/assets/midia/wrap_harlequin_crimson.webp'),
     ribbon: '#8F1E28',
     ribbonLight: '#C0444F',
     ribbonDark: '#5D1017',
@@ -122,7 +122,7 @@ export const WRAPPING_PAPERS: WrappingPaper[] = [
   {
     id: 'wrap-pine-trellis',
     name: 'Treliça de pinho e laços vermelhos',
-    image: withBase('/assets/aistudio/image_cafd7ac0.png'),
+    image: withBase('/assets/midia/wrap_pine_trellis.webp'),
     ribbon: '#96222C',
     ribbonLight: '#C44E58',
     ribbonDark: '#64131B',
@@ -132,7 +132,7 @@ export const WRAPPING_PAPERS: WrappingPaper[] = [
   {
     id: 'wrap-argyle-ornaments',
     name: 'Argyle natalino com enfeites e laços',
-    image: withBase('/assets/aistudio/wrap_argyle_ornaments.png'),
+    image: withBase('/assets/midia/wrap_argyle_ornaments.webp'),
     ribbon: '#2E4D36',
     ribbonLight: '#54785E',
     ribbonDark: '#1C3122',
@@ -142,7 +142,7 @@ export const WRAPPING_PAPERS: WrappingPaper[] = [
   {
     id: 'wrap-burgundy-gold',
     name: 'Tartan bordô, verde e dourado',
-    image: withBase('/assets/aistudio/wrap_hero.webp'),
+    image: withBase('/assets/midia/wrap_hero.webp'),
     ribbon: '#DFB668',
     ribbonLight: '#F6DFA8',
     ribbonDark: '#A98134',

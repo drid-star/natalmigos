@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import {
   WRAPPING_PAPERS,
   type GiftItem,
@@ -8,9 +8,16 @@ import { FloatingDecorations } from './components/FloatingDecorations';
 import { FloatingPoems } from './components/FloatingPoems';
 import { WatercolorTree } from './components/WatercolorTree';
 import { SealWithGift } from './components/SealWithGift';
-import { PasswordModal } from './components/PasswordModal';
-import { PersonGiftsScreen } from './components/PersonGiftsScreen';
-import { PaperUnwrapView } from './components/PaperUnwrapView';
+
+const PasswordModal = lazy(() =>
+  import('./components/PasswordModal').then((m) => ({ default: m.PasswordModal }))
+);
+const PersonGiftsScreen = lazy(() =>
+  import('./components/PersonGiftsScreen').then((m) => ({ default: m.PersonGiftsScreen }))
+);
+const PaperUnwrapView = lazy(() =>
+  import('./components/PaperUnwrapView').then((m) => ({ default: m.PaperUnwrapView }))
+);
 
 const STORAGE_KEY = 'caderno-de-natal-opened-items';
 
@@ -78,25 +85,35 @@ export function App() {
           </div>
         </main>
       ) : (
-        <PersonGiftsScreen
-          bundle={activeBundle}
-          openedItemIds={openedItemIds}
-          onSelectGift={(item) => setActiveGift(item)}
-        />
+        <Suspense fallback={null}>
+          <PersonGiftsScreen
+            bundle={activeBundle}
+            openedItemIds={openedItemIds}
+            onSelectGift={(item) => setActiveGift(item)}
+          />
+        </Suspense>
       )}
 
-      <PasswordModal
-        isOpen={isPasswordOpen}
-        onClose={() => setIsPasswordOpen(false)}
-        onMatch={handlePasswordMatch}
-      />
+      {isPasswordOpen && (
+        <Suspense fallback={null}>
+          <PasswordModal
+            isOpen={isPasswordOpen}
+            onClose={() => setIsPasswordOpen(false)}
+            onMatch={handlePasswordMatch}
+          />
+        </Suspense>
+      )}
 
-      <PaperUnwrapView
-        item={activeGift}
-        alreadyOpened={activeGift ? openedItemIds.includes(activeGift.id) : false}
-        onComplete={handleGiftComplete}
-        onClose={() => setActiveGift(null)}
-      />
+      {activeGift && (
+        <Suspense fallback={null}>
+          <PaperUnwrapView
+            item={activeGift}
+            alreadyOpened={openedItemIds.includes(activeGift.id)}
+            onComplete={handleGiftComplete}
+            onClose={() => setActiveGift(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
