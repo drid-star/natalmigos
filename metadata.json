@@ -1,6 +1,6 @@
 {
   "name": "Caderno de Natal",
-  "description": "abra aqui para ver seu presente :3",
+  "description": "abra aqui para ver seus presente :3",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
