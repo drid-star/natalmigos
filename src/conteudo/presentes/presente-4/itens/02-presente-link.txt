@@ -1,5 +1,5 @@
-TITULO: em breve aqui havera um quiliiste
-LINK: https://example.com/
-BOTAO: Abrir link do presente
+TITULO: quiliste
+LINK: https://kleindrid.github.io/cklst/
+BOTAO: abrir quiliste
 TAMANHO: livro
 EMBRULHO: 6
