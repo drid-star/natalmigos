@@ -32,11 +32,18 @@ function copyMatchingFiles(srcDir: string, distDir: string, filterFn: (file: str
   }
 }
 
+function normalizeBasePath(raw?: string): string {
+  if (!raw || raw.trim() === '' || raw.trim() === '/') return '/';
+  const cleaned = raw.trim().replace(/^\/+|\/+$/g, '');
+  return cleaned ? `/${cleaned}/` : '/';
+}
+
 export default defineConfig(() => {
   const rootDir = __dirname;
   const contentDir = path.resolve(rootDir, 'src/conteudo');
 
   return {
+    base: normalizeBasePath(process.env.VITE_BASE_PATH),
     plugins: [
       react(),
       tailwindcss(),

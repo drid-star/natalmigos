@@ -585,45 +585,17 @@ export function PaperUnwrapView({
                 ))}
               </div>
                 {(item.closing || item.signature) && (
-                  <div className="mt-7 pt-5 border-t border-[#6E6055]/14 flex items-center justify-between gap-4">
-                    <div>
-                      {item.closing && (
-                        <p className="font-[family-name:var(--font-body)] text-[14.5px] italic text-[#6E6055]">
-                          {item.closing}
-                        </p>
-                      )}
-                      {item.signature && (
-                        <p className="font-[family-name:var(--font-display)] text-[23px] font-semibold text-[#2D4A36] mt-0.5">
-                          {item.signature}
-                        </p>
-                      )}
-                    </div>
-                    <svg
-                      width="42"
-                      height="42"
-                      viewBox="0 0 48 48"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                      className="shrink-0 drop-shadow-[0_4px_6px_rgba(100,21,29,0.25)]"
-                    >
-                      <path
-                        d="M24 3C28 2 33 4 36 8C40 11 44 15 44 21C45 26 44 32 39 36C36 40 31 44 25 44C19 45 13 43 9 38C5 34 3 28 4 22C5 16 8 10 13 7C16 4 20 3 24 3Z"
-                        fill="#89212B"
-                      />
-                      <circle cx="24" cy="24" r="14.5" stroke="#B6555E" strokeWidth="1.2" opacity="0.65" />
-                      <text
-                        x="24"
-                        y="29"
-                        textAnchor="middle"
-                        fill="#F7E8E1"
-                        fontSize="17"
-                        fontStyle="italic"
-                        fontFamily="Cormorant Garamond, Georgia, serif"
-                      >
-                        N
-                      </text>
-                    </svg>
+                  <div className="mt-7 pt-5 border-t border-[#6E6055]/14">
+                    {item.closing && (
+                      <p className="font-[family-name:var(--font-body)] text-[14.5px] italic text-[#6E6055]">
+                        {item.closing}
+                      </p>
+                    )}
+                    {item.signature && (
+                      <p className="font-[family-name:var(--font-display)] text-[23px] font-semibold text-[#2D4A36] mt-0.5">
+                        {item.signature}
+                      </p>
+                    )}
                   </div>
                 )}
             </div>

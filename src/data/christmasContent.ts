@@ -65,19 +65,26 @@ export interface PersonBundle {
   items: GiftItem[];
 }
 
+const BASE_URL = import.meta.env.BASE_URL || '/';
+
+function withBase(assetPath: string): string {
+  const normalizedBase = BASE_URL.endsWith('/') ? BASE_URL : `${BASE_URL}/`;
+  return `${normalizedBase}${assetPath.replace(/^\/+/, '')}`;
+}
+
 export const CHRISTMAS_ASSETS = {
-  tree: '/assets/aistudio/tree_opt.webp',
-  sealHolder: '/assets/aistudio/seal_opt.webp',
-  paperScan: '/assets/aistudio/paper_grain.webp',
+  tree: withBase('/assets/aistudio/tree_opt.webp'),
+  sealHolder: withBase('/assets/aistudio/seal_opt.webp'),
+  paperScan: withBase('/assets/aistudio/paper_grain.webp'),
 };
 
 // 5 vintage seal postage stamps attached by the user for the letters
 export const LETTER_STAMPS: string[] = [
-  '/assets/aistudio/stamp_1_russia.png',
-  '/assets/aistudio/stamp_2_danmark.png',
-  '/assets/aistudio/stamp_3_foroyar.png',
-  '/assets/aistudio/stamp_4_otarie_portrait.png',
-  '/assets/aistudio/stamp_5_otarie_pair.png',
+  withBase('/assets/aistudio/stamp_1_russia.png'),
+  withBase('/assets/aistudio/stamp_2_danmark.png'),
+  withBase('/assets/aistudio/stamp_3_foroyar.png'),
+  withBase('/assets/aistudio/stamp_4_otarie_portrait.png'),
+  withBase('/assets/aistudio/stamp_5_otarie_pair.png'),
 ];
 
 // All 6 wrapping paper images provided by the user
@@ -85,7 +92,7 @@ export const WRAPPING_PAPERS: WrappingPaper[] = [
   {
     id: 'wrap-plaid-green-red',
     name: 'Xadrez aquarela verde e vermelho',
-    image: '/assets/aistudio/wrap_plaid_green_red.png',
+    image: withBase('/assets/aistudio/wrap_plaid_green_red.png'),
     ribbon: '#8B232D',
     ribbonLight: '#B64953',
     ribbonDark: '#5E141B',
@@ -95,7 +102,7 @@ export const WRAPPING_PAPERS: WrappingPaper[] = [
   {
     id: 'wrap-emerald-stars',
     name: 'Losangos verde-esmeralda e estrelas douradas',
-    image: '/assets/aistudio/image_29195803.png',
+    image: withBase('/assets/aistudio/image_29195803.png'),
     ribbon: '#D9AE5B',
     ribbonLight: '#F3D89A',
     ribbonDark: '#A87F32',
@@ -105,7 +112,7 @@ export const WRAPPING_PAPERS: WrappingPaper[] = [
   {
     id: 'wrap-harlequin-crimson',
     name: 'Losangos creme e azul com estrelas carmesim',
-    image: '/assets/aistudio/image_c7d9cf70.png',
+    image: withBase('/assets/aistudio/image_c7d9cf70.png'),
     ribbon: '#8F1E28',
     ribbonLight: '#C0444F',
     ribbonDark: '#5D1017',
@@ -115,7 +122,7 @@ export const WRAPPING_PAPERS: WrappingPaper[] = [
   {
     id: 'wrap-pine-trellis',
     name: 'Treliça de pinho e laços vermelhos',
-    image: '/assets/aistudio/image_cafd7ac0.png',
+    image: withBase('/assets/aistudio/image_cafd7ac0.png'),
     ribbon: '#96222C',
     ribbonLight: '#C44E58',
     ribbonDark: '#64131B',
@@ -125,7 +132,7 @@ export const WRAPPING_PAPERS: WrappingPaper[] = [
   {
     id: 'wrap-argyle-ornaments',
     name: 'Argyle natalino com enfeites e laços',
-    image: '/assets/aistudio/wrap_argyle_ornaments.png',
+    image: withBase('/assets/aistudio/wrap_argyle_ornaments.png'),
     ribbon: '#2E4D36',
     ribbonLight: '#54785E',
     ribbonDark: '#1C3122',
@@ -135,7 +142,7 @@ export const WRAPPING_PAPERS: WrappingPaper[] = [
   {
     id: 'wrap-burgundy-gold',
     name: 'Tartan bordô, verde e dourado',
-    image: '/assets/aistudio/wrap_hero.webp',
+    image: withBase('/assets/aistudio/wrap_hero.webp'),
     ribbon: '#DFB668',
     ribbonLight: '#F6DFA8',
     ribbonDark: '#A98134',
@@ -391,7 +398,7 @@ function buildPersonBundles(): PersonBundle[] {
         paragraphs: parsed.paragraphs,
         closing: parsed.closing,
         signature: parsed.signature,
-        image: type === 'carta' ? undefined : rootImageEntry?.[1],
+        image: type === 'carta' || !rootImageEntry?.[1] ? undefined : withBase(rootImageEntry[1]),
         imageAlt: parsed.title || 'Ilustração do presente de Natal',
         isCutout: parsed.isCutout,
         stampImage:
@@ -463,7 +470,7 @@ function buildPersonBundles(): PersonBundle[] {
           if (a.isCompanion !== b.isCompanion) return a.isCompanion ? 1 : -1;
           return a.name.localeCompare(b.name, 'pt-BR', { numeric: true });
         })
-        .map((img) => img.url);
+        .map((img) => withBase(img.url));
       const primaryImage = orderedImages[0];
 
       const parsed = entry.textRaw ? parseRichTextFile(entry.textRaw) : null;
