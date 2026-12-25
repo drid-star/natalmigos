@@ -1,0 +1,15 @@
+COMO EDITAR OS POEMAS
+
+Coloque ou edite qualquer arquivo .txt dentro desta pasta:
+  src/conteudo/poemas/
+
+Cada arquivo .txt representa um poema que flutua suavemente pela tela
+e se alterna quando o usuario passa o mouse por cima.
+
+Formato sugerido (bem simples):
+  A casa quieta acende um lampiao,
+  e o pinho verde guarda no silencio
+  o cheiro antigo de fita e algodao.
+
+Voce pode adicionar novos arquivos (ex: poema-15.txt) ou editar os existentes.
+Arquivos com nome "COMO-EDITAR.txt" sao ignorados automaticamente.

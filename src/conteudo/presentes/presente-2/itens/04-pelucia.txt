@@ -1,0 +1,4 @@
+TITULO: Pelúcia
+RECORTE: sim
+TAMANHO: quadrado
+EMBRULHO: 4

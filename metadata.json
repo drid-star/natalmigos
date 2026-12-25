@@ -1,0 +1,6 @@
+{
+  "name": "Caderno de Natal",
+  "description": "Um site poético de Natal em estética de aquarela e colagem, com árvore iluminada animada, poemas clássicos interativos e cartas escondidas nos presentes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

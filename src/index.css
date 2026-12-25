@@ -1,0 +1,493 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Lora", Georgia, "Times New Roman", serif;
+  --font-handwriting: "Caveat", cursive;
+
+  --color-paper: #F7F2E8;
+  --color-paper-soft: #FCF9F2;
+  --color-paper-aged: #EFE7D8;
+  --color-paper-edge: #E0D5C2;
+  --color-ink: #322A25;
+  --color-ink-muted: #6E6055;
+  --color-pine: #2D4A36;
+  --color-pine-soft: #4F6F56;
+  --color-pine-pale: #DCE3D7;
+  --color-burgundy: #89212B;
+  --color-burgundy-deep: #64151D;
+  --color-burgundy-mist: #EFE0DF;
+  --color-candle: #E7B95D;
+  --color-candle-bright: #FFF3CC;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 68% 52% at 14% 12%, rgba(220, 227, 215, 0.42), transparent 72%),
+      radial-gradient(ellipse 56% 46% at 88% 16%, rgba(239, 224, 223, 0.36), transparent 70%),
+      radial-gradient(ellipse 64% 48% at 50% 54%, rgba(255, 244, 221, 0.56), transparent 74%),
+      radial-gradient(ellipse 58% 42% at 18% 86%, rgba(239, 224, 223, 0.32), transparent 72%),
+      radial-gradient(ellipse 62% 45% at 84% 88%, rgba(220, 227, 215, 0.35), transparent 70%);
+  }
+}
+
+.paper-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+.watercolor-ground {
+  background:
+    radial-gradient(ellipse 50% 68% at 50% 58%, rgba(208, 219, 201, 0.62) 0%, rgba(208, 219, 201, 0.25) 48%, transparent 74%),
+    radial-gradient(ellipse 32% 46% at 24% 64%, rgba(227, 211, 202, 0.44) 0%, transparent 74%),
+    radial-gradient(ellipse 34% 46% at 76% 62%, rgba(235, 220, 190, 0.46) 0%, transparent 74%);
+  filter: blur(10px);
+}
+
+.watercolor-halo {
+  background: radial-gradient(
+    circle at 50% 46%,
+    rgba(255, 240, 199, 0.56) 0%,
+    rgba(220, 227, 215, 0.28) 42%,
+    rgba(239, 224, 223, 0.14) 64%,
+    transparent 78%
+  );
+}
+
+.letter-paper {
+  background-color: #FCF9F2;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 8%, rgba(239, 224, 223, 0.28), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 88% 92%, rgba(220, 227, 215, 0.32), transparent 65%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(110, 96, 85, 0.028) 0px,
+      rgba(110, 96, 85, 0.028) 1px,
+      transparent 1px,
+      transparent 30px
+    );
+  box-shadow:
+    0 30px 70px -20px rgba(50, 42, 37, 0.32),
+    0 6px 18px rgba(50, 42, 37, 0.08),
+    inset 0 0 0 1px rgba(110, 96, 85, 0.16);
+}
+
+/* Tree & Ambient Animations */
+@keyframes tree-breathe {
+  0%, 100% {
+    transform: rotate(-0.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(0.5deg) translateY(-3px);
+  }
+}
+
+@keyframes seal-breathe {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1deg);
+  }
+}
+
+@keyframes corner-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes corner-sway-rev {
+  0%, 100% {
+    transform: scaleX(-1) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(-1) rotate(2.2deg);
+  }
+}
+
+@keyframes fairy-twinkle {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.76);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.24);
+  }
+  65% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes fairy-twinkle-warm {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.82);
+  }
+  30% {
+    opacity: 0.98;
+    transform: scale(1.18);
+  }
+  58% {
+    opacity: 0.5;
+    transform: scale(0.88);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.75);
+  }
+  50% {
+    transform: translate3d(var(--flake-drift, 26px), 48vh, 0) rotate(140deg);
+  }
+  88% {
+    opacity: var(--flake-opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(calc(var(--flake-drift, 26px) * -0.6), 108vh, 0) rotate(290deg);
+    opacity: 0;
+  }
+}
+
+@keyframes mote-glow {
+  0%, 100% {
+    opacity: 0.16;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate3d(var(--mote-x, 12px), var(--mote-y, -14px), 0) scale(1.2);
+  }
+}
+
+@keyframes poem-drift-right {
+  0% {
+    transform: translate3d(-40vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(112vw, 0, 0);
+  }
+}
+
+@keyframes poem-drift-left {
+  0% {
+    transform: translate3d(112vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(-40vw, 0, 0);
+  }
+}
+
+@keyframes poem-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+    filter: blur(1.2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+    filter: blur(0px);
+  }
+}
+
+@keyframes letter-unfold {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.965) rotate(-0.6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes star-pulse {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(0.88) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16) rotate(18deg);
+  }
+}
+
+@keyframes gentle-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+/* Choreographed Gift Unwrapping Animations */
+@keyframes unwrap-wiggle {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  18% {
+    transform: rotate(-3.5deg) scale(1.03);
+  }
+  36% {
+    transform: rotate(3.2deg) scale(1.05);
+  }
+  54% {
+    transform: rotate(-2.5deg) scale(1.04);
+  }
+  72% {
+    transform: rotate(1.8deg) scale(1.02);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes bow-untie {
+  0% {
+    transform: translate(-50%, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  35% {
+    transform: translate(-50%, -18px) scale(1.08) rotate(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -86px) scale(0.75) rotate(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ribbon-slide-h {
+  0% {
+    transform: translateY(-50%) scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-50%) scaleX(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes ribbon-slide-v {
+  0% {
+    transform: translateX(-50%) scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(-48px) scaleY(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes lid-lift-away {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(-18px) rotate(-6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(34px, -96px) rotate(24deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes paper-peel-left {
+  0% {
+    transform: perspective(600px) rotateY(0deg) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(600px) rotateY(-58deg) translateX(-48px) rotate(-14deg);
+    opacity: 0.14;
+  }
+}
+
+@keyframes paper-peel-right {
+  0% {
+    transform: perspective(600px) rotateY(0deg) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(600px) rotateY(58deg) translateX(48px) rotate(14deg);
+    opacity: 0.14;
+  }
+}
+
+@keyframes envelope-emerge {
+  0% {
+    transform: translate(-50%, 16px) scale(0.74) rotate(0deg);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -62px) scale(1.06) rotate(-2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkle-burst {
+  0% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--bx, 0px), var(--by, -70px)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes unwrap-glow {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0.35;
+    transform: scale(1.4);
+  }
+}
+
+.animate-tree-breathe {
+  transform-origin: bottom center;
+  animation: tree-breathe 7.5s ease-in-out infinite;
+}
+
+.animate-seal-breathe {
+  transform-origin: bottom center;
+  animation: seal-breathe 6.2s ease-in-out infinite;
+}
+
+.animate-corner-sway {
+  transform-origin: top left;
+  animation: corner-sway 9s ease-in-out infinite;
+}
+
+.animate-corner-sway-rev {
+  transform-origin: top right;
+  animation: corner-sway-rev 10.5s ease-in-out infinite;
+}
+
+.animate-poem-enter {
+  animation: poem-enter 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-letter-unfold {
+  animation: letter-unfold 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-star-pulse {
+  animation: star-pulse 3.8s ease-in-out infinite;
+}
+
+.animate-shake {
+  animation: gentle-shake 360ms ease-in-out;
+}
+
+.animate-unwrap-wiggle {
+  animation: unwrap-wiggle 440ms ease-in-out;
+}
+
+.animate-bow-untie {
+  animation: bow-untie 780ms 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-ribbon-slide-h {
+  animation: ribbon-slide-h 560ms 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-ribbon-slide-v {
+  animation: ribbon-slide-v 580ms 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-lid-lift-away {
+  animation: lid-lift-away 760ms 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-paper-peel-left {
+  transform-origin: left bottom;
+  animation: paper-peel-left 820ms 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-paper-peel-right {
+  transform-origin: right bottom;
+  animation: paper-peel-right 820ms 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-envelope-emerge {
+  animation: envelope-emerge 860ms 540ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-unwrap-glow {
+  animation: unwrap-glow 1100ms 340ms ease-out forwards;
+}
+
+.floating-poem-track:hover {
+  animation-play-state: paused !important;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tree-breathe,
+  .animate-seal-breathe,
+  .animate-corner-sway,
+  .animate-corner-sway-rev,
+  .animate-star-pulse,
+  .floating-poem-track,
+  .snow-particle,
+  .fairy-bulb,
+  .mote-particle {
+    animation: none !important;
+  }
+}

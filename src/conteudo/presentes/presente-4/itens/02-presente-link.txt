@@ -1,0 +1,5 @@
+TITULO: em breve aqui havera um quiliiste
+LINK: https://example.com/
+BOTAO: Abrir link do presente
+TAMANHO: livro
+EMBRULHO: 6

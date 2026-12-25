@@ -1,0 +1,46 @@
+COMO EDITAR OS PRESENTES DE CADA PESSOA
+
+Cada pasta dentro de src/conteudo/presentes/ pertence a uma senha (uma pessoa).
+Exemplo: presente-1, presente-2, presente-3...
+
+Dentro da pasta da pessoa:
+1. senha.txt
+   Linha 1: a senha (ignora maiusculas e acentos)
+   Opcional: NOME: Maria
+   Opcional: DICA: Brilha no topo da arvore
+
+2. texto.txt (ou carta.txt) + imagem.png (opcional)
+   Vira automaticamente a CARTA principal dessa pessoa!
+
+3. Subpasta itens/ (presentes extras de tipos e tamanhos diferentes!)
+   O site RECONHECE AUTOMATICAMENTE o tipo de cada presente:
+
+   - IMAGEM: basta colocar qualquer arquivo .png / .jpg / .jpeg / .webp em itens/
+     Ex: itens/02-foto-especial.png
+     (Opcional) Um arquivo .txt com o mesmo nome adiciona titulo, mensagem, tamanho e embrulho:
+     Ex: itens/02-foto-especial.txt
+
+   - LINK: coloque um arquivo .txt em itens/ contendo uma URL (http:// ou https://)
+     Exemplo de conteudo:
+       TITULO: Playlist de Natal
+       LINK: https://open.spotify.com/
+       BOTAO: Ouvir playlist
+       MENSAGEM: Uma trilha sonora quentinha para acompanhar a noite.
+       TAMANHO: quadrado
+       EMBRULHO: 4
+
+   - CARTA EXTRA: coloque um arquivo .txt sem link dentro de itens/
+
+   - SUBPASTA POR ITEM: voce tambem pode criar uma subpasta dentro de itens/
+     (ex: itens/meu-livro/) com um .txt (link ou carta) e uma imagem juntos.
+
+TAMANHOS DISPONIVEIS (opcional, em TAMANHO:):
+  livro | alto | quadrado | envelope | pequeno
+
+PAPEIS DE EMBRULHO DISPONIVEIS (opcional, em EMBRULHO:):
+  1 - Xadrez aquarela verde e vermelho
+  2 - Losangos verde-esmeralda com estrelas douradas
+  3 - Losangos creme e azul com estrelas carmesim
+  4 - Trelica de pinho e lacos vermelhos
+  5 - Argyle natalino com enfeites e lacos
+  6 - Tartan bordo, verde e dourado

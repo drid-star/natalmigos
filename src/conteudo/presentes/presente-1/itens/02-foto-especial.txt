@@ -1,0 +1,4 @@
+TITULO: abraço
+MENSAGEM: da um abraço
+TAMANHO: livro
+EMBRULHO: 2

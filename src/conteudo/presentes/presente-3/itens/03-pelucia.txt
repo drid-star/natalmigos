@@ -1,0 +1,4 @@
+TITULO: Pelúcia
+RECORTE: sim
+TAMANHO: alto
+EMBRULHO: 2
